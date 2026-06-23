@@ -1,0 +1,137 @@
+[
+  {
+    "id": "py-001",
+    "language": "Python",
+    "error_signature": "AttributeError: 'NoneType' object has no attribute 'X'",
+    "description": "Code calls a method or accesses an attribute on a variable that is None, usually because a function that was expected to return an object returned None instead (e.g., a failed dict.get(), a function with an implicit None return on some code path, or an unguarded optional chain).",
+    "root_cause": "A function or lookup returned None where an object was expected, and the None case was not checked before use.",
+    "fix": "Add a None check before use (`if obj is not None:`), or fix the upstream function so it always returns a valid object / raises an explicit exception instead of silently returning None.",
+    "tags": ["python", "nonetype", "attributeerror", "null-check"]
+  },
+  {
+    "id": "py-002",
+    "language": "Python",
+    "error_signature": "KeyError: 'some_key'",
+    "description": "Accessing a dictionary with `d['key']` when the key does not exist, often due to inconsistent or evolving data shapes (e.g., API response missing an optional field).",
+    "root_cause": "Direct dictionary indexing on a key that is not guaranteed to be present.",
+    "fix": "Use `d.get('key', default)` instead of `d['key']`, or validate the expected schema before access (e.g., with Pydantic).",
+    "tags": ["python", "keyerror", "dict"]
+  },
+  {
+    "id": "py-003",
+    "language": "Python",
+    "error_signature": "RecursionError: maximum recursion depth exceeded",
+    "description": "A recursive function calls itself without properly reaching its base case, or the recursion depth genuinely exceeds Python's default limit (1000).",
+    "root_cause": "Missing or incorrect base case in a recursive function, or an algorithm that is not suited to deep recursion (e.g., processing a very large linked list recursively).",
+    "fix": "Review and fix the base case logic. For genuinely deep recursion, convert to an iterative approach or increase `sys.setrecursionlimit()` only as a last resort.",
+    "tags": ["python", "recursion", "stack-overflow"]
+  },
+  {
+    "id": "py-004",
+    "language": "Python",
+    "error_signature": "ImportError: cannot import name 'X' from partially initialized module",
+    "description": "Circular import between two modules: module A imports from module B, and module B imports from module A, and Python hits the partially-initialized module during import resolution.",
+    "root_cause": "Circular dependency between modules at import time.",
+    "fix": "Break the cycle by moving the shared code into a third module, using local imports inside functions, or restructuring the dependency direction.",
+    "tags": ["python", "circular-import", "importerror"]
+  },
+  {
+    "id": "py-005",
+    "language": "Python",
+    "error_signature": "TypeError: object of type 'X' is not JSON serializable",
+    "description": "Attempting to `json.dumps()` an object containing a non-primitive type, such as a datetime, a custom class instance, or a set.",
+    "root_cause": "json.dumps does not know how to serialize the given Python type by default.",
+    "fix": "Provide a custom `default=` function to json.dumps, convert the object to a primitive (e.g., `.isoformat()` for datetimes), or use a serialization library like Pydantic's `.model_dump_json()`.",
+    "tags": ["python", "json", "serialization"]
+  },
+  {
+    "id": "js-001",
+    "language": "JavaScript",
+    "error_signature": "TypeError: Cannot read properties of undefined (reading 'X')",
+    "description": "Accessing a property on a variable that is undefined, commonly from an API response that doesn't have the expected shape, or a React state value before it's initialized.",
+    "root_cause": "Code assumes an object exists/has a property without checking, often because async data hasn't loaded yet.",
+    "fix": "Use optional chaining (`obj?.prop`), add loading-state guards before rendering/accessing data, or validate API responses against an expected schema.",
+    "tags": ["javascript", "undefined", "react", "typeerror"]
+  },
+  {
+    "id": "js-002",
+    "language": "JavaScript",
+    "error_signature": "UnhandledPromiseRejectionWarning / unhandled promise rejection",
+    "description": "An async function or Promise chain throws/rejects and there is no `.catch()` or try/catch wrapping it.",
+    "root_cause": "Missing error handling around asynchronous code.",
+    "fix": "Wrap awaited calls in try/catch, or add a `.catch()` handler to the promise chain. Add a global unhandledrejection listener for visibility in production.",
+    "tags": ["javascript", "promise", "async", "error-handling"]
+  },
+  {
+    "id": "js-003",
+    "language": "JavaScript",
+    "error_signature": "Maximum update depth exceeded (React)",
+    "description": "A React component re-renders in an infinite loop, typically because a `setState` call happens unconditionally inside the render body or inside a `useEffect` with a dependency that changes every render.",
+    "root_cause": "State update triggers a re-render that triggers the same state update again, with no terminating condition.",
+    "fix": "Move the state update into an event handler or a `useEffect` with a correct, stable dependency array; avoid creating new object/array references on every render that are used as effect dependencies.",
+    "tags": ["javascript", "react", "infinite-loop", "useeffect"]
+  },
+  {
+    "id": "sql-001",
+    "language": "SQL",
+    "error_signature": "deadlock detected / Lock wait timeout exceeded",
+    "description": "Two or more transactions hold locks on rows/tables and each is waiting on a lock held by the other, or a long-running transaction holds a lock too long under contention.",
+    "root_cause": "Conflicting lock acquisition order between concurrent transactions, or excessively long transactions.",
+    "fix": "Ensure transactions acquire locks in a consistent order across the codebase, keep transactions as short as possible, add appropriate indexes to reduce lock scope, and consider retry logic with backoff for deadlock victims.",
+    "tags": ["sql", "deadlock", "database", "concurrency"]
+  },
+  {
+    "id": "sql-002",
+    "language": "SQL",
+    "error_signature": "duplicate key value violates unique constraint",
+    "description": "An INSERT or UPDATE attempts to write a value that conflicts with a unique constraint or primary key, often due to a race condition between concurrent inserts or a retried request.",
+    "root_cause": "Lack of idempotency handling or a race condition between concurrent writers checking-then-inserting without atomicity.",
+    "fix": "Use an atomic upsert (`INSERT ... ON CONFLICT DO UPDATE` / `MERGE`), or add idempotency keys to deduplicate retried requests.",
+    "tags": ["sql", "constraint", "race-condition", "idempotency"]
+  },
+  {
+    "id": "net-001",
+    "language": "General",
+    "error_signature": "Connection refused / ECONNREFUSED",
+    "description": "A client attempts to connect to a host/port where no service is listening, often because the target service crashed, hasn't started yet, or the wrong port/host is configured.",
+    "root_cause": "No process is listening on the target host:port at connection time.",
+    "fix": "Verify the target service is running and healthy, check the configured host/port/env vars, and add startup health checks plus retry-with-backoff on the client side.",
+    "tags": ["networking", "connection", "econnrefused"]
+  },
+  {
+    "id": "net-002",
+    "language": "General",
+    "error_signature": "504 Gateway Timeout",
+    "description": "A reverse proxy or load balancer timed out waiting for a response from an upstream service, typically caused by a slow downstream call, an unindexed query, or resource exhaustion under load.",
+    "root_cause": "Upstream service took longer than the gateway's timeout threshold to respond.",
+    "fix": "Profile and optimize the slow upstream call (often a database query missing an index), add caching, increase the timeout only as a stopgap, and add timeout/circuit breaker logic on outbound calls.",
+    "tags": ["networking", "timeout", "gateway", "performance"]
+  },
+  {
+    "id": "mem-001",
+    "language": "General",
+    "error_signature": "OutOfMemoryError / process killed (OOM)",
+    "description": "A process consumes more memory than is available/allowed, leading the OS or container orchestrator to kill it. Common causes include unbounded caches, large in-memory data processing, or memory leaks.",
+    "root_cause": "Unbounded memory growth, often from caching without eviction, loading entire large datasets into memory, or a reference leak preventing garbage collection.",
+    "fix": "Add bounded caches with eviction policies, stream/process large data in chunks instead of loading it all at once, and profile memory usage to find leaks (retained references, growing collections).",
+    "tags": ["memory", "oom", "performance", "leak"]
+  },
+  {
+    "id": "auth-001",
+    "language": "General",
+    "error_signature": "401 Unauthorized / token expired",
+    "description": "A request fails authentication because the access token is missing, malformed, or expired, often surfacing after a period of user inactivity or a clock skew issue.",
+    "root_cause": "Expired or invalid credentials/token not being refreshed before use.",
+    "fix": "Implement automatic token refresh before expiry, handle 401 responses by triggering a re-auth flow, and verify server/client clock synchronization if using time-based tokens (JWT).",
+    "tags": ["auth", "401", "jwt", "token"]
+  },
+  {
+    "id": "build-001",
+    "language": "General",
+    "error_signature": "Module not found / Cannot resolve dependency",
+    "description": "A build or runtime fails because a required package is missing, misnamed, or installed at an incompatible version, often after a fresh clone or dependency update.",
+    "root_cause": "Dependency not installed, lockfile out of sync with manifest, or version mismatch between environments.",
+    "fix": "Run a clean install from the lockfile (`npm ci`, `pip install -r requirements.txt`), verify the package name/version, and commit lockfiles to keep environments reproducible.",
+    "tags": ["build", "dependency", "module-not-found"]
+  }
+]

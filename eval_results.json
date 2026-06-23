@@ -1,0 +1,158 @@
+{
+  "timestamp": "2026-06-22T19:49:53.692489Z",
+  "total": 10,
+  "retrieval_accuracy": "10/10",
+  "keyword_match_rate": "10/10",
+  "cases": [
+    {
+      "index": 1,
+      "user_log": "AttributeError: 'NoneType' object has no attribute 'strip'",
+      "expected_kb_id": "py-001",
+      "expected_keyword": "none",
+      "retrieval_pass": true,
+      "retrieval_top_ids": [
+        "py-001",
+        "py-002",
+        "py-005"
+      ],
+      "keyword_pass": true,
+      "root_cause": "A function or operation returned None where a string was expected, and the None case was not handled before calling the strip method.",
+      "confidence": 0.9
+    },
+    {
+      "index": 2,
+      "user_log": "KeyError: 'user_id'",
+      "expected_kb_id": "py-002",
+      "expected_keyword": "key",
+      "retrieval_pass": true,
+      "retrieval_top_ids": [
+        "py-002",
+        "sql-002",
+        "auth-001"
+      ],
+      "keyword_pass": true,
+      "root_cause": "The error indicates that the code is attempting to access a key ('user_id') in a dictionary that does not exist, similar to the case of accessing 'some_key'.",
+      "confidence": 0.8
+    },
+    {
+      "index": 3,
+      "user_log": "RecursionError: maximum recursion depth exceeded while calling a Python object",
+      "expected_kb_id": "py-003",
+      "expected_keyword": "recursion",
+      "retrieval_pass": true,
+      "retrieval_top_ids": [
+        "py-003",
+        "py-005",
+        "js-003"
+      ],
+      "keyword_pass": true,
+      "root_cause": "The error is likely caused by a missing or incorrect base case in a recursive function, leading to infinite recursion.",
+      "confidence": 0.9
+    },
+    {
+      "index": 4,
+      "user_log": "ImportError: cannot import name 'User' from partially initialized module 'models'",
+      "expected_kb_id": "py-004",
+      "expected_keyword": "circular",
+      "retrieval_pass": true,
+      "retrieval_top_ids": [
+        "py-004",
+        "py-002",
+        "py-001"
+      ],
+      "keyword_pass": true,
+      "root_cause": "The error is caused by a circular dependency between modules at import time, preventing the 'User' class from being fully initialized before it is imported.",
+      "confidence": 0.9
+    },
+    {
+      "index": 5,
+      "user_log": "TypeError: Object of type datetime is not JSON serializable",
+      "expected_kb_id": "py-005",
+      "expected_keyword": "serial",
+      "retrieval_pass": true,
+      "retrieval_top_ids": [
+        "py-005",
+        "js-001",
+        "auth-001"
+      ],
+      "keyword_pass": true,
+      "root_cause": "The error occurs because the `json.dumps` function cannot serialize a `datetime` object by default.",
+      "confidence": 0.9
+    },
+    {
+      "index": 6,
+      "user_log": "TypeError: Cannot read properties of undefined (reading 'name')",
+      "expected_kb_id": "js-001",
+      "expected_keyword": "undefined",
+      "retrieval_pass": true,
+      "retrieval_top_ids": [
+        "js-001",
+        "js-002",
+        "py-001"
+      ],
+      "keyword_pass": true,
+      "root_cause": "The error occurs because the code is trying to access the 'name' property of an object that is undefined, likely due to asynchronous data not being available at the time of access.",
+      "confidence": 0.9
+    },
+    {
+      "index": 7,
+      "user_log": "Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect",
+      "expected_kb_id": "js-003",
+      "expected_keyword": "loop",
+      "retrieval_pass": true,
+      "retrieval_top_ids": [
+        "js-003",
+        "js-001",
+        "py-003"
+      ],
+      "keyword_pass": true,
+      "root_cause": "The error occurs because a state update is causing a re-render that triggers the same state update again, leading to an infinite loop without a terminating condition.",
+      "confidence": 0.9
+    },
+    {
+      "index": 8,
+      "user_log": "ERROR: deadlock detected. Process 1234 waits for ShareLock on transaction 5678",
+      "expected_kb_id": "sql-001",
+      "expected_keyword": "lock",
+      "retrieval_pass": true,
+      "retrieval_top_ids": [
+        "sql-001",
+        "sql-002",
+        "mem-001"
+      ],
+      "keyword_pass": true,
+      "root_cause": "The error indicates a deadlock situation caused by conflicting lock acquisition order between concurrent transactions.",
+      "confidence": 0.9
+    },
+    {
+      "index": 9,
+      "user_log": "connect ECONNREFUSED 127.0.0.1:5432",
+      "expected_kb_id": "net-001",
+      "expected_keyword": "listening",
+      "retrieval_pass": true,
+      "retrieval_top_ids": [
+        "net-001",
+        "net-002",
+        "js-002"
+      ],
+      "keyword_pass": true,
+      "root_cause": "No process is listening on the target host:port at connection time.",
+      "confidence": 0.9
+    },
+    {
+      "index": 10,
+      "user_log": "401 Unauthorized: jwt expired",
+      "expected_kb_id": "auth-001",
+      "expected_keyword": "token",
+      "retrieval_pass": true,
+      "retrieval_top_ids": [
+        "auth-001",
+        "net-002",
+        "js-003"
+      ],
+      "keyword_pass": true,
+      "root_cause": "The error is caused by an expired JWT token that has not been refreshed before use.",
+      "confidence": 0.9
+    }
+  ]
+}
